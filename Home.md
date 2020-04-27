@@ -8,7 +8,7 @@ follow Linux Kernel versions. E.g. v5.6.0 (Danger Noodle) will work on all 5.x
 kernels that are 5.6 and lower, but is not guaranteed to work on 5.7.
 | Tag | Codename |
 | --- | --- |
-| v5.6.0 | Danger Noodle |
+| v5.6.1 | Danger Noodle |
 
 ## Ceph deployment
 One good use of a Fusion-IO device would be to put the Block.db on a partition to
@@ -19,9 +19,9 @@ If you had 4 slow HDD and a Fusion-IO, you can partition the card with each part
 the size of the slower storage.
 
 ### Format the card:
-fio-detach /dev/fct0
+```fio-detach /dev/fct0
 fio-format /dev/fct0 -s 4K
-fio-attach /dev/fct0
+fio-attach /dev/fct0```
 
 ### Create the block devices:
 vgcreate ceph-block-0 /dev/sdd
