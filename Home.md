@@ -15,7 +15,10 @@ One good use of a Fusion-IO device would be to put the Block.db on a partition t
 use it as NVME-like storage. Here's the basic steps to get a Ceph node with a 
 Fusion-IO card running:
 
-If you had 4 slow spinning-rust devices (HDD) and a Fusion-IO card, you could partition the card with ceph-volume to act as a dedicated WAL/DB device, or you could have ceph consume all of it as fast SSD storage. Note that in Proxmox, their tooling does not support /dev/fio* devices, so if you wanted to use fio as a DB/WAL device but had no OSDs created, I would create a single OSD to it generates a new keyring pair, then you should be able to run `ceph-volume`. After you successfully ran `ceph-volume`, you can delete that OSD from the GUI and re-create it using the CLI.
+If you had 4 slow spinning-rust devices (HDD) and a Fusion-IO card, you could partition the card with ceph-volume to act as a dedicated WAL/DB device, or you could have ceph consume all of it as fast SSD storage.
+
+### Proxmox deployment 
+Note that in Proxmox, their tooling does not support /dev/fio* devices, so if you wanted to use fio as a DB/WAL device but had no OSDs created, I would create a single OSD to it generates a new keyring pair, then you should be able to run `ceph-volume`. After successfully running `ceph-volume` to create all of your OSDs, you can delete the original OSD from the GUI and re-create it using the CLI using `ceph-volume` again.
 
 ### Format the card with 4K sectors:
 fio-detach /dev/fct0
