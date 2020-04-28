@@ -19,34 +19,15 @@ If you had 4 slow HDD and a Fusion-IO, you can partition the card with each part
 the size of the slower storage.
 
 ### Format the card:
-```fio-detach /dev/fct0
+fio-detach /dev/fct0
 fio-format /dev/fct0 -s 4K
-fio-attach /dev/fct0```
+fio-attach /dev/fct0
 
-### Create the block devices:
-vgcreate ceph-block-0 /dev/sdd
-vgcreate ceph-block-1 /dev/sde
-vgcreate ceph-block-2 /dev/sdf
-vgcreate ceph-block-3 /dev/sdg
+### Using as a block device in ceph:
+`ceph-volume lvm create --bluestore --data /dev/fioa`
 
-### Create the logical partitions:
-lvcreate -l 100%FREE -n block-0 ceph-block-0
-lvcreate -l 100%FREE -n block-1 ceph-block-1
-lvcreate -l 100%FREE -n block-2 ceph-block-2
-lvcreate -l 100%FREE -n block-3 ceph-block-3
-
-### Create the Block.db partitions on the Fusion-IO card:
-vgcreate ceph-db-0 /dev/fioa
-lvcreate -L 50GB -n db-0 ceph-db-0
-lvcreate -L 50GB -n db-1 ceph-db-0
-lvcreate -L 50GB -n db-2 ceph-db-0
-lvcreate -L 50GB -n db-3 ceph-db-0
-
-### Create the ceph volumes:
-ceph-volume lvm create --bluestore --data ceph-block-0/block-0 --block.db ceph-db-0/db-0 
-ceph-volume lvm create --bluestore --data ceph-block-1/block-1 --block.db ceph-db-0/db-1 
-ceph-volume lvm create --bluestore --data ceph-block-2/block-2 --block.db ceph-db-0/db-2 
-ceph-volume lvm create --bluestore --data ceph-block-3/block-3 --block.db ceph-db-0/db-3
+### Using as a dedicated DB/WAL device:
+`ceph-volume lvm create --bluestore --data /dev/sdX --block.db /dev/fioa`
 
 ## Support
 Please join Discord [iomemory-vsl4](https://discord.gg/TeWPbfM) or create an Issue.
