@@ -21,9 +21,9 @@ If you had 4 slow spinning-rust devices (HDD) and a Fusion-IO card, you could pa
 Note that in Proxmox, their tooling does not support /dev/fio* devices, so if you wanted to use fio as a DB/WAL device but had no OSDs created, you would need to create a single temporary OSD via the GUI so to it generates a new keyring pair, then you should be able to run `ceph-volume`. After successfully running `ceph-volume` to create all of your OSDs, you can delete the original OSD from the GUI and re-create it using the CLI using `ceph-volume` again.
 
 ### Format the card with 4K sectors:
-fio-detach /dev/fct0
-fio-format /dev/fct0 -s 4K
-fio-attach /dev/fct0
+`fio-detach /dev/fct0`
+`fio-format /dev/fct0 -s 4K`
+`fio-attach /dev/fct0`
 
 ### Using as a block device in ceph:
 `ceph-volume lvm create --bluestore --data /dev/fioa`
