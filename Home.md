@@ -31,5 +31,53 @@ Note that in Proxmox, their tooling does not support /dev/fio* devices, so if yo
 ### Using as a dedicated DB/WAL device:
 `ceph-volume lvm create --bluestore --data /dev/sdX --block.db /dev/fioa`
 
+## Flashing
+
+Download the official firmware files from [Western Digital Support](https://portal.wdc.com/Support/s/) and download the firmware files released by the OEM (e.g. IBM or HP).
+
+Run the following on the host where the card lives (assuming you've already followed the steps to download and build the driver):
+`sudo fio-update-iodrive path_to_official_firmware`
+
+It will complain that "part [partnumber]" is not in the file - in my case that part number was PA005831109
+
+    root@pve1:~# fio-update-iodrive fusion_4.3.7-20200113.fff 
+    WARNING: DO NOT TURN OFF POWER OR RUN ANY IODRIVE UTILITIES WHILE THE FIRMWARE UPDATE IS IN PROGRESS
+      Please wait...this could take a while
+
+    Updating: [                    ] (  0%) /
+    Error: Firmware file does not contain firmware for device 'fct0', part 'PA005831109'.
+    root@pve1:~# 
+
+Edit the OEM INFO file with 7zip (the .fff file is just a archive), search for that PN (e.g. PA005831109) inside the INFO file and copy the whole section and save it in notepad or somewhere else for now. You should have copied something that looks like this (part number, file names and version will likely be different for you, this is just an example):
+
+    [PA005831109]
+    version = 8.9.9.118194
+    file = gen3_tangerine_fusion_8.9.9.118194.bin
+    format = bin
+    ecc = 11b
+    cntrpdiversion = 0.0.15
+    cntrpdifile = avogadro_0.0.15.pdi
+    cntrpdiformat = pdi
+    nce = 1f80000
+    nceversion = 1.0.9.100764
+    ncefile = nce_1.0.9.100764.bin
+    errfw = 1f80000
+    errfwversion = 0.0.3
+    errfwfile = errfw_0.0.3.bin
+    optrom = 3c00000
+    optromversion = 4.3.7.1205
+    optromfile = uefi-noboot-3002_4.3.7.1205.rom
+
+At this point there's only a three sections that change between different hardware revisions:
+        
+    file = gen3_xxx_fusion_8.9.x.xxxxxxx.bin
+    cntrpdiversion = 0.0.xx
+    cntrpdifile = [filename].pdi
+    
+Open the official firmware file with 7zip, edit the INFO file inside and find a section that matches both the file (e.g. gen3_tangerine_fusion), and the cntrpdifile name that you copied from the OEM firmware file (e.g. cntrpdifile = avogadro).
+Copy the whole section, and paste it at the top of the file. Now rename the part number in the brackets - e.g. replace [5491-72320] with [PA005831109], then save and and flash again with the new firmware file
+
+If you have any further questions or get stuck, feel free to drop by Discord (link in Support section below).
+
 ## Support
 Please join Discord [iomemory-vsl4](https://discord.gg/TeWPbfM) or create an Issue.
