@@ -80,4 +80,4 @@ Copy the whole section, and paste it at the top of the file. Now rename the part
 If you have any further questions or get stuck, feel free to drop by Discord (link in Support section below).
 
 ## Support
-Please join Discord [iomemory-vsl4](https://discord.gg/TeWPbfM) or create an Issue.
+Please join Discord [iomemory-vsl4](https://discord.gg/NebrDJb) or create an Issue.
