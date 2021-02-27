@@ -28,8 +28,44 @@ Note that in Proxmox, their tooling does not support /dev/fio* devices, so if yo
 ### Using as a block device in ceph:
 `ceph-volume lvm create --bluestore --data /dev/fioa`
 
-### Using as a dedicated DB/WAL device:
+### Using as a dedicated DB/WAL device (note this will use the whole drive and is not recommended):
 `ceph-volume lvm create --bluestore --data /dev/sdX --block.db /dev/fioa`
+
+### Partitioning and using that partition as a dedicated DB/WAL device 
+For the example below, I am using 5x 1.2TB SAS HDDs, and creating 300GB partitions on my faster FIO flash card for the DB. Let us assume five rotational (sda, sdb, sdc, sdd and sde) and one (fast) solid state drive (fioa). 
+
+First create the volume groups:
+
+`$ vgcreate ceph-block-0 /dev/sda
+`$ vgcreate ceph-block-1 /dev/sdb
+`$ vgcreate ceph-block-2 /dev/sdc
+`$ vgcreate ceph-block-3 /dev/sdd
+`$ vgcreate ceph-block-3 /dev/sde
+
+Now create the logical volumes for block:
+
+`$ lvcreate -l 100%FREE -n block-0 ceph-block-0
+`$ lvcreate -l 100%FREE -n block-1 ceph-block-1
+`$ lvcreate -l 100%FREE -n block-2 ceph-block-2
+`$ lvcreate -l 100%FREE -n block-3 ceph-block-3
+`$ lvcreate -l 100%FREE -n block-4 ceph-block-4
+
+We are creating 5 OSDs for the five slow spinning devices, so assuming a 3TB FIO device in /dev/fioa we will create 5 logical volumes, each of 300GB:
+
+`$ vgcreate ceph-db-0 /dev/fioa
+`$ lvcreate -L 300GB -n db-0 ceph-db-0
+`$ lvcreate -L 300GB -n db-1 ceph-db-0
+`$ lvcreate -L 300GB -n db-2 ceph-db-0
+`$ lvcreate -L 300GB -n db-3 ceph-db-0
+`$ lvcreate -L 300GB -n db-3 ceph-db-0
+
+Finally, create the 5 OSDs with ceph-volume:
+
+`$ ceph-volume lvm create --bluestore --data ceph-block-0/block-0 --block.db ceph-db-0/db-0
+`$ ceph-volume lvm create --bluestore --data ceph-block-1/block-1 --block.db ceph-db-0/db-1
+`$ ceph-volume lvm create --bluestore --data ceph-block-2/block-2 --block.db ceph-db-0/db-2
+`$ ceph-volume lvm create --bluestore --data ceph-block-3/block-3 --block.db ceph-db-0/db-3
+`$ ceph-volume lvm create --bluestore --data ceph-block-3/block-4 --block.db ceph-db-0/db-4
 
 ## Flashing
 
