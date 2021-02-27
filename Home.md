@@ -31,7 +31,7 @@ Note that in Proxmox, their tooling does not support /dev/fio* devices, so if yo
 ### Using as a dedicated DB/WAL device (note this will use the whole drive and is not recommended):
 `ceph-volume lvm create --bluestore --data /dev/sdX --block.db /dev/fioa`
 
-### Partitioning and using that partition as a dedicated DB/WAL device 
+### Using FIO partitions as dedicated DB/WAL device 
 For the example below, I am using 5x 1.2TB SAS HDDs, and creating 300GB partitions on my faster FIO flash card for the DB. Let us assume five rotational (sda, sdb, sdc, sdd and sde) and one (fast) solid state drive (fioa). 
 
 First create the volume groups:
