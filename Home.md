@@ -40,7 +40,7 @@ First create the volume groups:
     $ vgcreate ceph-block-1 /dev/sdb
     $ vgcreate ceph-block-2 /dev/sdc
     $ vgcreate ceph-block-3 /dev/sdd
-    $ vgcreate ceph-block-3 /dev/sde
+    $ vgcreate ceph-block-4 /dev/sde
 
 Now create the logical volumes for block:
 
