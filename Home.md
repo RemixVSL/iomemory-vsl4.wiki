@@ -65,7 +65,7 @@ Finally, create the 5 OSDs with ceph-volume:
     $ ceph-volume lvm create --bluestore --data ceph-block-1/block-1 --block.db ceph-db-0/db-1
     $ ceph-volume lvm create --bluestore --data ceph-block-2/block-2 --block.db ceph-db-0/db-2
     $ ceph-volume lvm create --bluestore --data ceph-block-3/block-3 --block.db ceph-db-0/db-3
-   $ ceph-volume lvm create --bluestore --data ceph-block-3/block-4 --block.db ceph-db-0/db-4
+    $ ceph-volume lvm create --bluestore --data ceph-block-3/block-4 --block.db ceph-db-0/db-4
 
 ## Flashing
 
