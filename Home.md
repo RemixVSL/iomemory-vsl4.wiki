@@ -8,7 +8,7 @@ follow Linux Kernel versions. E.g. v5.6.0 (Danger Noodle) will work on all 5.x
 kernels that are 5.6 and lower, but is not guaranteed to work on 5.7.
 | Tag | Codename |
 | --- | --- |
-| v5.6.1 | Danger Noodle |
+| v5.10.0 | Spicy Nope Rope |
 
 ## Ceph deployment
 One good use of a Fusion-IO device would be to put the Block.db on a partition to
